@@ -3,11 +3,22 @@ const app = express();
 
 app.use(express.json());
 
-const parkingRoutes = require("./routes/parkingRouter");
-const reservationRoutes = require("./routes/reservationRouter");
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+    res.header("Access-Control-Allow-Headers", "Content-Type, Accept");
 
-app.use("/api/parkings", parkingRoutes);
-app.use("/api/reservations", reservationRoutes);
+    if (req.method === "OPTIONS") {
+        return res.sendStatus(200);
+    }
+
+    next();
+});
+
+const apiRouter = require("./routes/router");
+
+app.use("/api", apiRouter);
+
 
 app.listen(4500, () => {
     console.log("Serveur à l'écoute sur port 4500");
